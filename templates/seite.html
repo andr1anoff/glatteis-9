@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glatteis-9: Was macht ein Tag Glatteis mit Berlin?</title>
+<meta name="description" content="Neun Jahre offene Einsatzdaten der Berliner Feuerwehr: Am 27. Dezember 2025 rückte der Rettungsdienst viermal so oft zu Stürzen aus wie üblich.">
+<style>
+{{ fonts }}
+{% include "stil.css" %}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header>
+  <h1>Glatteis-<span class="nine">9</span></h1>
+  <p class="question">Was macht ein Tag Glatteis mit Berlin und seinem Rettungsdienst?</p>
+  <p class="lead">Der Titel spielt auf „ice-nine“ aus Kurt Vonneguts Roman „Katzenwiege“ an, ein erfundenes Eis, das jedes Wasser gefrieren lässt, mit dem es in Berührung kommt. Im Winter kommt es einem manchmal so vor, als wäre ein Körnchen davon irgendwo in Berlin gelandet: Überall ist es glatt, Menschen stürzen und warten auf Hilfe.</p>
+</header>
+
+<main id="inhalt">
+<figure class="full" id="tage">
+  <div role="img" aria-label="Punktdiagramm mit {{ r.days|num }} Tagen von 2018 bis 2026. Fast alle Tage liegen nahe am üblichen Wert. {{ r.ice_days }} Tage liegen deutlich darüber, am höchsten der 27. Dezember 2025 mit dem {{ top.factor|num(1) }}-Fachen und der 30. Januar 2026 mit dem {{ second.factor|num(1) }}-Fachen.">
+  {{ chart_days }}
+  </div>
+  <p class="readout" id="anzeige" aria-hidden="true"></p>
+  <figcaption>Jeder Punkt ist ein Tag. Je höher er liegt, desto öfter rückte der Rettungsdienst wegen eines Sturzes aus, verglichen mit dem üblichen Wert dieser Wochen. <span class="key">Rot</span> sind die {{ r.ice_days }} Wintertage mit mindestens dem 1,4‑Fachen. Hier heißen sie Glatteistage.</figcaption>
+  <details>
+    <summary>Die {{ r.ice_days }} Glatteistage als Tabelle</summary>
+    <table>
+      <thead><tr><th scope="col">Tag</th><th scope="col">Einsätze wegen Sturz</th><th scope="col">üblich</th><th scope="col">Faktor</th><th scope="col">Niederschlag Tempelhof</th></tr></thead>
+      <tbody>
+      {% for d in worst %}
+      <tr><th scope="row">{{ d.date|date }}</th><td>{{ d.falls }}</td><td>{{ d.normal|num }}</td><td>{{ d.factor|num(1) }}</td><td>{{ d.rain|num(1) }} mm</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </details>
+</figure>
+
+<section>
+  <h2>{{ top.falls }} Einsätze, 0,0 Millimeter</h2>
+  <div class="text">
+    <p>An einem gewöhnlichen Tag rückt der Berliner Rettungsdienst rund {{ top.normal|num }} Mal wegen eines Sturzes aus. Am 27. Dezember 2025 waren es {{ top.falls }} Einsätze. Der Regenmesser in Tempelhof zeigte an diesem Tag 0,0 Millimeter, am Tag davor und danach auch.</p>
+    <p>An {{ r.ice_days_without_precipitation }} der {{ r.ice_days }} Glatteistage blieb die Messung bei null. Mit Frost allein lassen sich die vielen Stürze nicht erklären, denn Bodenfrost gab es in diesen Wintern an {{ r.ground_frost_days }} Tagen.</p>
+  </div>
+  <figure>
+    <div role="img" aria-label="Säulendiagramm der Einsätze wegen Sturz je Tag von Dezember 2025 bis Februar 2026. Üblich sind rund 215. Am 27. Dezember waren es {{ top.falls }}, am 30. Januar {{ second.falls }}.">{{ chart_winter }}</div>
+    <figcaption>Einsätze des Rettungsdienstes wegen Sturz je Tag, Dezember 2025 bis Februar 2026.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Es trifft alle zwölf Bezirke</h2>
+  <div class="text">
+    <p>An den {{ r.ice_days }} Glatteistagen zählte der Rettungsdienst {{ r.falls_ice_days|num }} Einsätze wegen Sturz. Üblich wären {{ r.falls_expected|num }} gewesen. In jedem Bezirk waren es rund doppelt so viele wie üblich oder mehr.</p>
+  </div>
+  <table class="bars">
+    <caption>Einsätze wegen Sturz an {{ r.ice_days }} Glatteistagen. Der Strich markiert, was üblich gewesen wäre, hier gemessen an den ruhigen Tagen vier Wochen davor und danach.</caption>
+    <thead><tr><th scope="col">Bezirk</th><th scope="col" class="wide-only"><span class="hidden">Balken</span></th><th scope="col">Einsätze</th><th scope="col">üblich</th></tr></thead>
+    <tbody>
+    {% for d in districts %}
+    <tr><th scope="row">{{ d.name }}</th><td class="track wide-only"><span class="fill" style="width:{{ (d.falls / 8.5)|round(1) }}%"></span><span class="mark" style="left:{{ (d.expected / 8.5)|round(1) }}%"></span></td><td>{{ d.falls }}</td><td>{{ d.expected }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Auch wer nicht stürzt, wartet öfter lange</h2>
+  <div class="text">
+    <p>An Glatteistagen rufen auch Menschen mit Atemnot, Brustschmerz oder Verdacht auf Schlaganfall an. In {{ r.waits.together.ice_pct|num }} von 100 Fällen dauerte es länger als eine Viertelstunde, bis das erste Fahrzeug da war. An gewöhnlichen Tagen derselben Wochen sind es {{ r.waits.together.normal_pct|num }}.</p>
+  </div>
+  <table class="waits">
+    <caption>Von je 100 Einsätzen dauerten so viele länger als 15 Minuten bis zum ersten Fahrzeug: <span class="square usual"></span>auch sonst, <span class="square ice"></span>an Glatteistagen zusätzlich.</caption>
+    <thead><tr><th scope="col">Anlass</th><th scope="col">je 100 Einsätze</th><th scope="col">üblich</th><th scope="col">Glatteis</th></tr></thead>
+    <tbody>
+    {% for name, w in complaints %}
+    <tr><th scope="row">{{ name }}</th><td class="grid100">{{ of_hundred(w.normal_pct, w.ice_pct) }}</td><td>{{ w.normal_pct|num }}</td><td>{{ w.ice_pct|num }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="text">
+    <p>Ob das an den vielen Stürzen oder an den glatten Straßen liegt, lässt sich mit diesen Daten nicht trennen. Wahrscheinlich spielt beides mit. Löschfahrzeuge brauchten an denselben Tagen zu Bränden im Mittel {{ r.extra_seconds.fire_engines }} Sekunden länger, bei den drei Anlässen hier waren es {{ r.extra_seconds.others }}.</p>
+    <p class="note">Bei einem Teil der Einsätze fehlt die Ankunftszeit, am 27. Dezember bei {{ r.without_arrival_time_pct["2025-12-27"]|num }} von 100, sonst bei etwa {{ (r.without_arrival_time_pct.comparison + 0.5)|int|num }}. Warum, steht nicht in den Daten. Zählt man alle fehlenden Zeiten als kurz oder alle als lang, bleibt der Anstieg bestehen. Nur wenn sie an Glatteistagen immer kurz und sonst immer lang gewesen wären, verschwände er.</p>
+  </div>
+</section>
+
+<section class="lookup" id="suche" hidden>
+  <h2>Ihr Tag</h2>
+  <div class="text">
+    <p>Hier können Sie nachsehen, wie viele Einsätze es an einem bestimmten Tag gab, zum Beispiel an dem, an dem Sie selbst ausgerutscht sind.</p>
+    <label for="datum">Datum zwischen {{ r.first_day|date }} und {{ r.last_day|date }}</label>
+    <input type="date" id="datum" min="{{ r.first_day }}" max="{{ r.last_day }}" value="2024-01-12">
+    <p class="answer" id="antwort" aria-live="polite"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Was Berlin daraus machen kann</h2>
+  <div class="text">
+    <p>Die Feuerwehr veröffentlicht jeden Einsatz seit 2018 und erneuert die Dateien laufend. Nach jedem glatten Tag lässt sich damit nachzählen, wie viele Einsätze wegen Sturz es mehr gab als in den Wochen davor und danach.</p>
+    <p>Im Datensatz fehlen noch:</p>
+    <ul>
+      <li>die Uhrzeit, wenigstens die Stunde. Dann ließe sich sehen, ob Menschen stürzen, bevor gestreut sein muss.</li>
+      <li>der Grund, wenn eine Ankunftszeit fehlt (abgesagt, übergeben oder nicht erfasst)</li>
+      <li>ein Merkmal für Glätte, denn bisher lässt sie sich nur aus der Zahl der Stürze erschließen</li>
+    </ul>
+  </div>
+</section>
+
+<section class="method">
+  <h2>Daten und Methode</h2>
+  <div class="text">
+    <p>Die <a href="https://daten.berlin.de/datensaetze/einsatze-der-berliner-feuerwehr">Einsatzdaten</a> stammen von der Berliner Feuerwehr (CC BY 4.0): {{ r.missions|num }} Einsätze vom {{ r.first_day|date }} bis {{ r.last_day|date }}, eigene Auswertung. Die Wetterdaten sind Tageswerte der Station Berlin-Tempelhof vom Deutschen Wetterdienst (CC BY 4.0).</p>
+    <p>Der übliche Wert ist der Median der Einsätze wegen Sturz (Code 17) in den 43 Tagen um das Datum. Ein Glatteistag liegt in den Monaten November bis März, erreicht mindestens das 1,4‑Fache und war nicht wärmer als 10 Grad. Mit der Schwelle 1,3 wären es {{ r.ice_days_by_threshold["1.3"] }} Tage, mit 1,6 noch {{ r.ice_days_by_threshold["1.6"] }}, mit 2,0 noch {{ r.ice_days_by_threshold["2.0"] }}.</p>
+    <p>Die Wartezeit ist so gerechnet wie bei der Feuerwehr: vom Anlegen des Einsatzes bis zum ersten Fahrzeug, plus zwei Minuten für den Anruf. Verglichen wird jeder Glatteistag mit den ruhigen Tagen vier Wochen davor und danach. Lange Wartezeiten waren an Glatteistagen {{ r.waits.together.ratio|num(1) }}-mal so häufig (95-Prozent-Intervall {{ r.waits.together.ci[0]|num(1) }} bis {{ r.waits.together.ci[1]|num(1) }}, {{ r.waits.together.calls|num }} Einsätze an Glatteistagen).</p>
+    <p>Gezählt werden Einsätze, keine Verletzten. Ursache und Folgen eines Sturzes nennt der Datensatz nicht, und auch nicht, wo gestreut war. „Glatteistag“ ist deshalb ein Schluss aus Sturzzahl, Jahreszeit und Temperatur. Presseberichte nennen für einzelne Tage andere Gesamtzahlen.</p>
+    <p>Der Code steht unter der MIT-Lizenz und rechnet jede Zahl dieser Seite neu. Text und Grafik: CC BY 4.0. Schrift: Barlow, SIL Open Font License. Werkzeuge: Python und pandas.</p>
+  </div>
+</section>
+</main>
+
+<footer><p>Ivan Andrianov, Berlin 2026. Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27. <a href="plakat.pdf">Plakat als PDF</a></p></footer>
+
+<script type="application/json" id="daten">{{ lookup }}</script>
+<script>
+{% include "seite.js" %}
+</script>
+</body>
+</html>

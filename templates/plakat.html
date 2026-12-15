@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Glatteis-9 (Plakat)</title>
+<style>
+{{ fonts }}
+@page { size: 297mm 420mm; margin: 0; }
+:root { --night: #0b1a25; --ice: #dcebf2; --red: #ff4b2b; --deep: #c8321c; --white: #f1f8fb; --mute: #8fa9b8; --soft: #3f5565; }
+* { box-sizing: border-box; margin: 0; }
+html { font-size: 16px; background: var(--ice); }
+body { width: 297mm; height: 420mm; position: relative; overflow: hidden; background: linear-gradient(var(--night) 340mm, var(--ice) 340mm); color: var(--white); font: 400 17px/1.4 Barlow, sans-serif; font-variant-numeric: lining-nums; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body > * { position: absolute; }
+h1, h2, .question, .key h2, .zero, .wait span { font-family: "Barlow Semi Condensed", Barlow, sans-serif; }
+h1 { left: 14mm; top: 12mm; margin-left: -11px; font-size: 326px; line-height: .72; font-weight: 700; letter-spacing: -.034em; white-space: nowrap; }
+h1 .tight { letter-spacing: -.062em; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.question { left: 14mm; top: 83mm; width: 74mm; font-size: 34px; line-height: 1.08; font-weight: 600; }
+.title-note { left: 14mm; top: 124.500mm; width: 101mm; color: #c3d5df; font-size: 18px; line-height: 1.36; }
+.running { text-align: justify; hyphens: auto; hyphenate-limit-chars: 8 4 4; }
+.art { left: 0; top: 0; width: 297mm; height: 420mm; }
+.art .floor { fill: url(#frost); }
+.art .usual { fill: var(--ice); }
+.art .extra { fill: var(--red); }
+.rule { fill: none; stroke: var(--mute); stroke-width: .25; }
+.tick, .label, .year { font: 400 3.9px Barlow; }
+.tick { fill: var(--mute); } .label { fill: var(--white); } .year { fill: var(--soft); }
+.label .strong { font-weight: 600; }
+.key { left: 226.500mm; top: 240mm; width: 57mm; }
+.key h2 { font-size: 38px; line-height: 1; margin-bottom: 5px; }
+.dot { display: inline-block; width: .78em; height: .78em; border-radius: 50%; margin-right: .3em; vertical-align: -.05em; background: var(--red); }
+.dot.usual { background: var(--ice); }
+.facts { left: 14mm; right: 14mm; top: 329.500mm; color: var(--night); display: grid; grid-template-columns: 87mm 1fr; column-gap: 11mm; }
+h2 { font-size: 27px; line-height: 1.05; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; }
+.zero { font-size: 88px; line-height: .8; font-weight: 700; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 2px var(--night); margin: 3px 0 10px -3px; white-space: nowrap; }
+.wait { display: grid; grid-template-columns: 30mm 1fr 21mm; align-items: center; height: 8.800mm; border-top: 1px solid #aac2cf; }
+.wait b { font-weight: 500; }
+.wait svg { display: block; width: 100%; height: auto; }
+.wait path { stroke-width: .82; } .wait .usual { stroke: var(--night); } .wait .more { stroke: var(--deep); } .wait .rest { stroke: #9db5c2; }
+.wait span { text-align: right; font-size: 20px; line-height: 1; font-weight: 600; }
+.wait i { font-style: normal; font-weight: 400; color: var(--soft); } .wait em { font-style: normal; color: var(--deep); }
+.whole { white-space: nowrap; }
+footer { left: 14mm; right: 14mm; bottom: 8.500mm; color: var(--soft); font-size: 12.2px; line-height: 1.34; display: grid; grid-template-columns: 1fr 1.25fr 1fr; column-gap: 8mm; border-top: 1.5px solid var(--night); padding-top: 2.600mm; }
+</style>
+</head>
+<body>
+<svg class="art" viewBox="0 0 297 420" role="img" aria-label="Eine kippende Neun aus {{ top.falls }} Punkten, {{ top.normal|num }} davon hell. Darunter eine Eisfläche, deren Kante die Einsätze wegen Sturz je Wintertag seit 2018 zeigt. Die höchsten Spitzen sind rot, ganz oben der 27. Dezember 2025 mit dem {{ top.factor|num(1) }}-Fachen des Üblichen.">{{ surface }}{{ nine }}</svg>
+<h1>Gla<span class="tight">t</span>teis-<span class="hidden">9</span></h1>
+<p class="question">Was macht ein Tag Glatteis mit Berlin und seinem Rettungsdienst?</p>
+<p class="title-note running">Der Titel spielt auf „ice-nine“ aus Kurt Vonneguts Roman „Katzenwiege“ an, ein erfundenes Eis, das jedes Wasser gefrieren lässt, mit dem es in Berührung kommt. Im Winter kommt es einem manchmal so vor, als wäre ein Körnchen davon irgendwo in Berlin gelandet: Überall ist es glatt, Menschen stürzen und warten auf Hilfe.</p>
+<div class="key">
+  <h2>{{ top.falls }} Einsätze</h2>
+  <p>am 27.&nbsp;Dezember 2025<br>wegen Sturz, je ein Punkt</p>
+  <p><span class="dot usual"></span>{{ top.normal|num }} wären üblich gewesen</p>
+  <p><span class="dot"></span>{{ (top.falls - top.normal)|num }} kamen dazu</p>
+</div>
+<div class="facts">
+  <div>
+    <p class="zero">0,0 mm</p>
+    <p class="running">maß der Regenmesser in Tempelhof an diesem und neun weiteren <span style="hyphens:manual">Glatteis&shy;tagen</span>. Jeder Bezirk kam an den {{ r.ice_days }} auf rund doppelt so viele Einsätze wie üblich oder mehr.</p>
+  </div>
+  <div>
+    <h2>Auch wer nicht stürzt, wartet öfter lange</h2>
+    <p style="margin-bottom:8px">So oft von 100 Mal kam das erste Fahrzeug nach über 15 Minuten, üblich → bei Glatteis:</p>
+    {% for name, w in complaints %}
+    <div class="wait"><b>{{ name }}</b>{{ strokes(w.normal_pct|round|int, w.ice_pct|round|int) }}<span>{{ w.normal_pct|num }}<i> → </i><em>{{ w.ice_pct|num }}</em></span></div>
+    {% endfor %}
+  </div>
+</div>
+<footer>
+  <p class="running">Die Kante der Eisfläche zeigt jeden Tag von November bis März, vom <span class="whole">{{ r.first_day|date }}</span> bis <span class="whole">{{ r.last_day|date }}</span>, verglichen mit dem Median der 43 Tage um das Datum. Je höher, desto röter. Glatteistage heißen hier die {{ r.ice_days }} Tage ab dem 1,4‑Fachen mit höchstens 10 Grad.</p>
+  <p class="running">Gezählt werden Einsätze, keine Verletzten. Ursache und Folgen stehen nicht in den Daten. Wartezeit: ab Anlegen des Einsatzes plus zwei Minuten, verglichen mit ruhigen Tagen vier Wochen davor und danach. Bei einem Teil fehlt die Ankunftszeit, am <span class="whole">27. Dezember</span> 2025 bei {{ r.without_arrival_time_pct["2025-12-27"]|num }} von 100, sonst bei etwa {{ (r.without_arrival_time_pct.comparison + 0.5)|int|num }}. Zählt man alle fehlenden als kurz oder alle als lang, bleibt der Anstieg.</p>
+  <p class="running">Einsätze der Berliner Feuerwehr (daten.berlin.de) und Deutscher Wetterdienst, Station Berlin-Tempelhof, beide CC BY 4.0, eigene Auswertung. © 2026 Ivan Andrianov, Text und Grafik CC BY 4.0. Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27.</p>
+</footer>
+</body>
+</html>

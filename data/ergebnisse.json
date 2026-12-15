@@ -1,0 +1,99 @@
+{
+  "first_day": "2018-01-01",
+  "last_day": "2026-12-08",
+  "days": 3264,
+  "missions": 4560320,
+  "ice_days": 18,
+  "falls_ice_days": 7465,
+  "falls_expected": 3560,
+  "falls_extra": 3905,
+  "ice_days_by_threshold": {
+    "1.3": 32,
+    "1.4": 18,
+    "1.6": 12,
+    "2.0": 8
+  },
+  "ice_days_without_precipitation": 10,
+  "ground_frost_days": 759,
+  "waits": {
+    "together": {
+      "calls": 4214,
+      "ice_pct": 14.2,
+      "normal_pct": 9.0,
+      "ratio": 1.58,
+      "ci": [
+        1.39,
+        1.79
+      ]
+    },
+    "missing_short": {
+      "calls": 4917,
+      "ice_pct": 12.2,
+      "normal_pct": 7.9,
+      "ratio": 1.53,
+      "ci": [
+        1.36,
+        1.73
+      ]
+    },
+    "missing_long": {
+      "calls": 4917,
+      "ice_pct": 26.5,
+      "normal_pct": 19.9,
+      "ratio": 1.33,
+      "ci": [
+        1.21,
+        1.45
+      ]
+    },
+    "Atemnot": {
+      "calls": 2249,
+      "ice_pct": 13.0,
+      "normal_pct": 7.9,
+      "ratio": 1.65,
+      "ci": [
+        1.41,
+        1.9
+      ]
+    },
+    "Brustschmerz": {
+      "calls": 1323,
+      "ice_pct": 13.2,
+      "normal_pct": 9.0,
+      "ratio": 1.46,
+      "ci": [
+        1.22,
+        1.7
+      ]
+    },
+    "Schlaganfall": {
+      "calls": 642,
+      "ice_pct": 20.4,
+      "normal_pct": 12.6,
+      "ratio": 1.62,
+      "ci": [
+        1.36,
+        1.91
+      ]
+    },
+    "falls": {
+      "calls": 6126,
+      "ice_pct": 30.7,
+      "normal_pct": 15.3,
+      "ratio": 2.01,
+      "ci": [
+        1.78,
+        2.21
+      ]
+    }
+  },
+  "extra_seconds": {
+    "others": 47,
+    "fire_engines": 16
+  },
+  "without_arrival_time_pct": {
+    "2025-12-27": 28.0,
+    "2026-01-30": 20.2,
+    "comparison": 10.5
+  }
+}

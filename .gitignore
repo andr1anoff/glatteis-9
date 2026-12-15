@@ -1,0 +1,7 @@
+data/raw/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+/plakat.html
+.DS_Store

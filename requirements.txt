@@ -1,0 +1,6 @@
+pandas==3.1.2
+numpy==2.5.5
+fonttools==4.69.1
+brotli
+Jinja2==3.1.6
+pytest==9.2.0
