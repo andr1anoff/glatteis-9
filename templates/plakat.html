@@ -70,7 +70,7 @@ footer { left: 14mm; right: 14mm; bottom: 8.500mm; color: var(--soft); font-size
 <footer>
   <p class="running">Die Kante der Eisfläche zeigt jeden Tag von November bis März, vom <span class="whole">{{ r.first_day|date }}</span> bis <span class="whole">{{ r.last_day|date }}</span>, verglichen mit dem Median der 43 Tage um das Datum. Je höher, desto röter. Glatteistage heißen hier die {{ r.ice_days }} Tage ab dem 1,4‑Fachen mit höchstens 10 Grad.</p>
   <p class="running">Gezählt werden Einsätze, keine Verletzten. Ursache und Folgen stehen nicht in den Daten. Wartezeit: ab Anlegen des Einsatzes plus zwei Minuten, verglichen mit ruhigen Tagen vier Wochen davor und danach. Bei einem Teil fehlt die Ankunftszeit, am <span class="whole">27. Dezember</span> 2025 bei {{ r.without_arrival_time_pct["2025-12-27"]|num }} von 100, sonst bei etwa {{ (r.without_arrival_time_pct.comparison + 0.5)|int|num }}. Zählt man alle fehlenden als kurz oder alle als lang, bleibt der Anstieg.</p>
-  <p class="running">Einsätze der Berliner Feuerwehr (daten.berlin.de) und Deutscher Wetterdienst, Station Berlin-Tempelhof, beide CC BY 4.0, eigene Auswertung. © 2026 Ivan Andrianov, Text und Grafik CC BY 4.0. Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27.</p>
+  <p class="running">Einsätze der Berliner Feuerwehr (daten.berlin.de) und Deutscher Wetterdienst, Station Berlin-Tempelhof, beide CC BY 4.0, eigene Auswertung. Text und Grafik CC BY 4.0. Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27. <b style="white-space:nowrap">©&nbsp;2026 Ivan Andrianov</b></p>
 </footer>
 </body>
 </html>
