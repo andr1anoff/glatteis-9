@@ -74,7 +74,7 @@ def main():
               [("2025-12-27", "end"), ("2026-01-30", "end"), ("2018-03-05", "start")]}
     wide = narrow | {iso: label(iso, "end") for iso in ("2022-12-19", "2024-01-12")}
 
-    poster_labels = {"2025-12-27": ("end", long_date("2025-12-27"))} | {
+    poster_labels = {"2025-12-27": label("2025-12-27", "end")} | {
         iso: label(iso, "start") for iso in ("2018-03-05", "2024-01-12")} | {
         "2026-01-30": ("end", label("2026-01-30", "end")[1], "2025-12-27", 4.6)}
 
