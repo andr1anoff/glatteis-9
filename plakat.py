@@ -39,6 +39,12 @@ def ice(days, labels):
     groups = winters(days)
     step = (LAST - LEFT - GAP * (len(groups) - 1)) / (sum(map(len, groups.values())) - len(groups))
     edge, names, notes, x = [], [], [], LEFT
+    anchor = {}
+    for winter, group in groups.items():
+        for i, day in enumerate(group):
+            anchor[day["date"]] = (x + i * step, BASE - UNIT * (day["factor"] - 1))
+        x = anchor[group[-1]["date"]][0] + GAP
+    x = LEFT
     for winter, group in groups.items():
         name = f"{winter}/{(winter + 1) % 100}" if winter >= int(days[0]["date"][:4]) else str(winter + 1)
         names.append(f'<text class="year" x="{x:.2f}" y="{BASE + 7.6}">{name}</text>')
@@ -47,7 +53,10 @@ def ice(days, labels):
                     + f"L{points[-1][0]:.3f} {BASE}")
         for (a, b), day in zip(points, group):
             if day["date"] in labels:
-                side, text = labels[day["date"]]
+                side, text, *shift = labels[day["date"]]
+                if shift:  # neben einen anderen Tag gesetzt, eine Zeile tiefer
+                    a, dy = anchor[shift[0]][0], shift[1]
+                    b = anchor[shift[0]][1] + dy
                 notes.append(f'<text class="label" x="{a + (-2.2 if side == "end" else 2.2):.2f}" y="{b + 2.6:.2f}" '
                              f'text-anchor="{side}">{text}</text>')
         x = points[-1][0] + GAP

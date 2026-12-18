@@ -75,7 +75,8 @@ def main():
     wide = narrow | {iso: label(iso, "end") for iso in ("2022-12-19", "2024-01-12")}
 
     poster_labels = {"2025-12-27": ("end", long_date("2025-12-27"))} | {
-        iso: label(iso, "start") for iso in ("2018-03-05", "2024-01-12")}
+        iso: label(iso, "start") for iso in ("2018-03-05", "2024-01-12")} | {
+        "2026-01-30": ("end", label("2026-01-30", "end")[1], "2025-12-27", 4.6)}
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), trim_blocks=True, lstrip_blocks=True)
     env.filters.update(num=charts.number, date=long_date)

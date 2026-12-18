@@ -1,4 +1,3 @@
-// npm install playwright
 const path = require("path");
 const { chromium } = require("playwright");
 

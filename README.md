@@ -1,5 +1,7 @@
 # Glatteis-9
 
+Seite: https://andr1anoff.github.io/glatteis-9/
+
 Was macht ein Tag Glatteis mit Berlin und seinem Rettungsdienst?
 
 Am 27. Dezember 2025 rückte der Berliner Rettungsdienst 891 Mal wegen eines Sturzes aus, üblich sind rund 215. Der Regenmesser in Tempelhof zeigte 0,0 Millimeter. Die Seite `index.html` zeigt solche Tage in neun Jahren offener Einsatzdaten. `plakat.pdf` ist die Fassung für die Wand, Format A3.
@@ -10,6 +12,8 @@ Am 27. Dezember 2025 rückte der Berliner Rettungsdienst 891 Mal wegen eines Stu
 make          # lädt die Daten, rechnet, baut die Seite, prüft sie
 make poster   # druckt das Plakat, braucht Node und Playwright
 ```
+
+Vor dem ersten `make poster` einmal `npm install` und `npx playwright install chromium`.
 
 Nötig ist Python 3.12 oder neuer. Der erste Lauf lädt rund 650 MB. Gerechnet wird rund fünf Minuten, die meiste Zeit braucht die Neun auf dem Plakat. Erscheint ein neuer Stand der Einsatzdaten, `data/raw` leeren, im neuen Jahr `LAST_YEAR` in `config.py` hochsetzen und `make` starten.
 

@@ -1,0 +1,10 @@
+{
+  "name": "glatteis-9",
+  "private": true,
+  "scripts": {
+    "poster": "node plakat.js"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
